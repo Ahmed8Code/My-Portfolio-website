@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+
+@layer base {
+  html,
+  body {
+    scroll-behavior: smooth;
+    background-color: #050505; /* أسود ملكي عميق ومريح للعين */
+    color: #f8fafc;
+    overflow-x: hidden;
+  }
+
+  /* تخصيص لون التحديد (Selection) بالماوس عشان يطقم مع الهوية */
+  ::selection {
+    background-color: #10b981;
+    color: #050505;
+  }
+}
+
+
+@keyframes sectionReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.animate-section {
+  animation: sectionReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
